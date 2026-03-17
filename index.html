@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Idulfitri - Azraa</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0a0a2e;
+            font-family: 'Dancing Script', cursive;
+            color: #ffd700;
+        }
+
+        /* Latar Belakang & Efek */
+        #bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a4d2e 0%, #050510 100%);
+        }
+
+        /* Ornamen Ketupat Melayang */
+        .ketupat {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #4caf50;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            border: 2px solid #ffd700;
+            opacity: 0.6;
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Halaman */
+        .page {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .active { display: flex; }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            line-height: 1.2;
+        }
+
+        .btn-next {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-next:hover { background: #ffd700; color: #0a0a2e; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <!-- Halaman 1 -->
+    <div class="page active" id="p1">
+        <h1 style="font-size: 2.5rem;">Pesan Spesial untuk kamu..❤️</h1>
+        <button class="btn-next" onclick="nextPage(2)">Buka Pesan</button>
+    </div>
+
+    <!-- Halaman 2 -->
+    <div class="page" id="p2">
+        <h1 class="cursive">Selamat hari raya idul Fitri 1447 H</h1>
+        <h2 class="cursive">Mohon maaf lahir dan batin 🙏🙏</h2>
+        <button class="btn-next" onclick="nextPage(3)">Lanjut</button>
+    </div>
+
+    <!-- Halaman 3 -->
+    <div class="page" id="p3">
+        <h1>Dear Azraa🥰</h1>
+        <p style="font-size: 1.8rem;">Maaf yaa aku sering ganggu kamu..<br>dan makasih dah mau jadi temenku</p>
+        <button class="btn-next" onclick="nextPage(4)">Klik lagi..</button>
+    </div>
+
+    <!-- Halaman 4 -->
+    <div class="page" id="p4">
+        <p style="font-size: 1.8rem;">Bahagia bisa mengenalmu..<br>dan kuharap kebahagiaan ini terus berlanjut..</p>
+        <h1 style="font-size: 3.5rem;">Dan....</h1>
+        <button class="btn-next" onclick="nextPage(1)">Ulangi dari Awal</button>
+    </div>
+
+    <script>
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + num).classList.add('active');
+        }
+
+        // Generate Ketupat & Kembang Api
+        const bg = document.getElementById('bg-container');
+        
+        function createElements() {
+            // Ketupat
+            for(let i=0; i<15; i++) {
+                let k = document.createElement('div');
+                k.className = 'ketupat';
+                k.style.left = Math.random() * 100 + 'vw';
+                k.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                k.style.animationDelay = Math.random() * 5 + 's';
+                bg.appendChild(k);
+            }
+        }
+
+        function createFirework() {
+            const f = document.createElement('div');
+            f.style.position = 'absolute';
+            f.style.width = '4px'; f.style.height = '4px';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = Math.random() * 100 + 'vh';
+            f.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 60%)`;
+            f.style.boxShadow = `0 0 15px 2px white`;
+            f.style.borderRadius = '50%';
+            bg.appendChild(f);
+            setTimeout(() => f.remove(), 800);
+        }
+
+        createElements();
+        setInterval(createFirework, 500);
+    </script>
+</body>
+</html>
